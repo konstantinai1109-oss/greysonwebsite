@@ -1,0 +1,102 @@
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --font-primary: 'Outfit', sans-serif;
+  --font-headers: 'Bodoni Moda', serif;
+  --font-menu: 'Bodoni Moda', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-black);
+  color: var(--color-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Section Headers & Subtitles */
+.section-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding: 0 1rem;
+}
+
+.gallery-title,
+.menu-title,
+.reviews-title,
+.contacts-title {
+  font-family: var(--font-primary) !important;
+  font-weight: 300 !important;
+  /* Thin like Hero buttons */
+  font-size: 2.8rem;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem !important;
+  display: block !important;
+}
+
+.section-subtitle {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.5);
+  /* Elegant faded look */
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+}
+
+.contacts-info .section-header {
+  text-align: left;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+
+.contacts-info .section-header .section-subtitle {
+  margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+
+  .gallery-title,
+  .menu-title,
+  .reviews-title,
+  .contacts-title {
+    font-size: 2.5rem;
+    letter-spacing: 0.18em !important;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .gallery-title,
+  .menu-title,
+  .reviews-title,
+  .contacts-title {
+    font-size: 1.8rem;
+    letter-spacing: 0.15em !important;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .section-header {
+    margin-bottom: 2rem !important;
+  }
+}

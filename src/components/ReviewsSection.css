@@ -1,0 +1,234 @@
+.reviews-section {
+    padding: 5rem 2rem;
+    background-color: #000;
+    color: var(--color-white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Animations Triggered by parent .visible class */
+.anim-title {
+    opacity: 0;
+    transform: translateY(-30px);
+    transition: all 0.8s ease;
+}
+
+.visible .anim-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.anim-content {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.8s ease 0.3s;
+}
+
+.visible .anim-content {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Reviews Attribution Info */
+.reviews-source {
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.reviews-main-text {
+    font-size: 1.4rem !important;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.7) !important;
+    max-width: 800px !important;
+    line-height: 2 !important;
+}
+
+/* Container */
+.reviews-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+    margin-top: 2rem;
+}
+
+.review-nav {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 3rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    padding: 1rem;
+    z-index: 2;
+}
+
+.review-nav:hover {
+    color: var(--color-white);
+}
+
+.review-card-wrapper {
+    width: 100%;
+    perspective: 1000px;
+}
+
+.review-card.new-style {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 4rem 3rem;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transition: transform 0.5s ease;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.review-quote-icon {
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-family: var(--font-headers);
+    font-size: 8rem;
+    color: rgba(255, 255, 255, 0.05);
+    line-height: 1;
+}
+
+.review-stars-display {
+    color: #d4af37;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    letter-spacing: 5px;
+}
+
+.review-text-content {
+    font-family: var(--font-primary);
+    font-size: 1.3rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    color: #ccc;
+    font-weight: 300;
+}
+
+.review-author-name {
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--color-white);
+    text-transform: uppercase;
+}
+
+/* Indicators */
+.reviews-indicators-compact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.indicators-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.indicator-arrow {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s;
+    padding: 0 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.indicator-arrow:hover {
+    color: var(--color-white);
+}
+
+.indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    background: var(--color-white);
+    transform: scale(1.3);
+}
+
+/* Hide old large side arrows as we have compact ones now */
+.review-nav {
+    display: none;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .reviews-section {
+        padding: 4rem 2rem;
+    }
+
+    .review-card {
+        max-width: 700px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .reviews-section {
+        padding: 3rem 1rem;
+    }
+
+    .review-text-content {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .review-nav {
+        display: none;
+        /* Rely on dots and auto swipe on mobile */
+    }
+
+    .review-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .review-dots {
+        gap: 0.6rem;
+    }
+}
